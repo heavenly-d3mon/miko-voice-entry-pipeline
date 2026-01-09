@@ -1,4 +1,2 @@
 ﻿streamlit
-streamlit-audiorecorder
-pydub
 numpy

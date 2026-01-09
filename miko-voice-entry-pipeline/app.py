@@ -1,16 +1,19 @@
 import os
 import streamlit as st
-from audiorecorder import audiorecorder
 
-st.set_page_config(page_title="Audio Recorder MVP", layout="centered")
-st.title("Audio Recorder MVP")
+st.title("Voice Pipeline MVP (no pydub)")
 
-audio = audiorecorder("Start recording", "Stop recording")
+audio_value = st.audio_input("Record")
 
-if len(audio) > 0:
-    st.audio(audio.export().read())
+if audio_value:
+    audio_bytes = audio_value.getvalue()
+    st.audio(audio_bytes, format="audio/wav")
+
     os.makedirs("data", exist_ok=True)
-    audio.export("data/audio.wav", format="wav")
+    with open("data/audio.wav", "wb") as f:
+        f.write(audio_bytes)
+
     st.success("Saved: data/audio.wav")
+
 
 
